@@ -1,6 +1,9 @@
 ﻿namespace CA_2.DTOs;
 
-public class QuestDto
-{
-    
-}
+public record QuestDto
+(
+    int Id,
+    string Title,
+    int RequiredLevel,
+    int Experience
+);

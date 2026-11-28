@@ -144,7 +144,7 @@ namespace CA_2.Controllers
             // Only assign a timestamp if the quest is completed for the first time
             if (dto.status == "Completed")
             {
-                progress.CompletedAt ??= DateTime.UtcNow;
+                progress.CompletedAt ??= DateTime.UtcNow; // Only assign the timestamp if completedAt is null
             }
             else
             {
