@@ -10,6 +10,7 @@ using CA_2.Data;
 using CA_2.DTOs;
 using CA_2.Models;
 using CA_2.Repositories;
+using CA_2.Services;
 using Microsoft.AspNetCore.Authorization;
 using NuGet.Protocol.Core.Types;
 
@@ -18,7 +19,7 @@ namespace CA_2.Controllers
     [Authorize]
     [Route("api/me/quests")]
     [ApiController]
-    public class ProgressController(IQuestProgressRepository repository) : ControllerBase
+    public class ProgressController(IQuestProgressService progressService) : ControllerBase
     {
  
         // GET: api/me/quests/0
@@ -30,18 +31,12 @@ namespace CA_2.Controllers
             if (userId is null)
                 return Unauthorized();
 
-            var progress = await repository.GetAsync(userId, questId);
-
+            var progress = await progressService.GetAsync(userId, questId);
+            
             if (progress is null)
-                return NotFound();
-
-            return Ok(new
-            {
-                progress.QuestId,
-                QuestTitle = progress.Quest.Title,
-                progress.Status,
-                progress.CompletedAt
-            });
+                return NotFound("Quest progress does not exist.");
+            
+            return Ok();
         }
         // GET (all) : api/me/quests
         [HttpGet]
@@ -52,18 +47,10 @@ namespace CA_2.Controllers
             if (userId is null)
                 return Unauthorized();
             
-            // Ask repository to retrieve all records for a user
-            var progress =  await repository.GetAllAsync(userId);
+            // Ask service to retrieve all records for a user
+            var progress =  await progressService.GetAllAsync(userId);
             
-            // Convert EF entities to response DTOs, for every progress record, a QuestProgressDto is created
-            var result = progress.Select(p => new QuestProgressDto(
-                p.QuestId,
-                p.Quest.Title,
-                p.Status,
-                p.CompletedAt
-                )).ToList();
-            
-            return Ok(result);
+            return Ok(progress);
         }
        
         // POST: api/Quests/Progress
@@ -77,35 +64,16 @@ namespace CA_2.Controllers
             if (userId == null)
                 return Unauthorized();
             
-            // Check for existing progress on a quest
-            var existingProgress = await repository.GetAsync(userId, questId);
+            var result = await progressService.StartAsync(userId, questId);
 
-            if (existingProgress is not null)
-                return Conflict("Quest is already tracked");
-            
-            // Verify the quest exists
-            if (!await repository.QuestExistsAsync(questId))
+            if(result.Status == ProgressOperationStatus.QuestNotFound)
                 return NotFound("Quest does not exist.");
             
-            // Create the progress record
-            var progress = new PlayerQuestProgress
-            {
-                UserId = userId,
-                QuestId = questId,
-                Status = "NotStarted"
-            };
-            
-            await repository.AddAsync(progress);
+            if(result.Status == ProgressOperationStatus.AlreadyTracked)
+                return Conflict("Quest already tracked.");
 
-            return CreatedAtAction(
-                nameof(GetProgress),
-                new { questId },
-                new
-                {
-                    progress.QuestId,
-                    progress.Status,
-                    progress.CompletedAt
-                });
+            return CreatedAtAction(nameof(GetProgress), new { questId }, result.Progress);
+
         }
         
         // HTTP PUT: api/me/quests/0
@@ -120,50 +88,20 @@ namespace CA_2.Controllers
             if (userId is null)
                 return Unauthorized();
             
-            // Define an array of statuses the API accepts
-            var validStatuses = new[]
-            {
-                "NotStarted",
-                "InProgress",
-                "Completed"
-            };
-            if (!validStatuses.Contains(dto.status))
-            {
-                return BadRequest("Invalid status");
-            }
+            var result = await progressService.UpdateAsync(
+                userId,
+                questId,
+                dto.Status
+            );
             
-            // Retrieve quest progress for a specific user
-            var progress = await repository.GetAsync(userId, questId);
+            if (result.Status == ProgressOperationStatus.InvalidStatus)
+                return BadRequest("Invalid quest status.");
             
-            if (progress is null)
-                return NotFound("Quest does not exist.");
-            
-            // Update the progress, SaveChangesAsync is tracked for changes
-            progress.Status =  dto.status;
-            
-            // Only assign a timestamp if the quest is completed for the first time
-            if (dto.status == "Completed")
-            {
-                progress.CompletedAt ??= DateTime.UtcNow; // Only assign the timestamp if completedAt is null
-            }
-            else
-            {
-                progress.CompletedAt = null;
-            }
-            
-            // Update the status
-            progress.Status = dto.status;
+            if (result.Status == ProgressOperationStatus.ProgressNotFound)
+                return NotFound("Quest progress not found.");
 
-            // Persist the changes
-            await repository.UpdateAsync(progress);
-            
-            // Return 200 with updated progress, create a response object using Dto constructor
-            return Ok(new QuestProgressDto(
-                progress.QuestId,
-                progress.Quest.Title,
-                progress.Status,
-                progress.CompletedAt
-            ));
+            // Return HTTP 200 with the updated progress DTO.
+            return Ok(result.Progress);
 
         }
         
@@ -176,16 +114,13 @@ namespace CA_2.Controllers
             
             if (userId is null)
                 return Unauthorized();
+
+            // The service returns true if it deleted a record.
+            var deleted = await progressService.DeleteAsync(userId, questId);
+
+            if (!deleted)
+                return NotFound("Quest progress not found.");
             
-            var progress = await repository.GetAsync(userId, questId);
-            
-            if (progress is null)
-                return NotFound("Quest does not exist.");
-            
-            // Delete operation on players quest progress
-            await repository.DeleteAsync(progress);
-            
-            // Return No Content, indicates deletion was successful
             return NoContent();
         }
         

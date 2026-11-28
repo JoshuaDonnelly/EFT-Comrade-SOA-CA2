@@ -29,6 +29,16 @@ builder.Services.AddIdentityApiEndpoints<ApplicationUser>()
 // Register the repositories
 builder.Services.AddScoped<IQuestProgressRepository, QuestProgressRepository>();
 
+// Repository interface -> EF Core repository implementation
+builder.Services.AddScoped<
+    IQuestProgressRepository,
+    QuestProgressRepository>();
+
+// Service interface -> business logic implementation
+builder.Services.AddScoped<
+    IQuestProgressService,
+    QuestProgressService>();
+
 // Enable Authorisation
 builder.Services.AddAuthorization();
 
