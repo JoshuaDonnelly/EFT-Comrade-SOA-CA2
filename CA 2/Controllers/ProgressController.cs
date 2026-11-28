@@ -141,9 +141,19 @@ namespace CA_2.Controllers
             // Update the progress, SaveChangesAsync is tracked for changes
             progress.Status =  dto.status;
             
-            // Update completion date. If quest is completed store the time, if not remove timestamp
-            progress.CompletedAt = dto.status == "Completed" ? DateTime.UtcNow : null;
+            // Only assign a timestamp if the quest is completed for the first time
+            if (dto.status == "Completed")
+            {
+                progress.CompletedAt ??= DateTime.UtcNow;
+            }
+            else
+            {
+                progress.CompletedAt = null;
+            }
             
+            // Update the status
+            progress.Status = dto.status;
+
             // Persist the changes
             await repository.UpdateAsync(progress);
             
