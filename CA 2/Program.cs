@@ -67,6 +67,29 @@ if (app.Environment.IsDevelopment())
     await importer.ImportQuestsAsync(path);
 }
 
+// Run the importer when explicity stated
+if (args.Contains("--seed-hideout"))
+{
+    // Create dependancy injection scope
+    using var scope = app.Services.CreateScope();
+    
+    // Retrieve importer through injection
+    var importer = scope.ServiceProvider
+        .GetRequiredService<HideoutImportService>();
+    
+    // Locate hideout.json
+    var path = Path.Combine(app.Environment.ContentRootPath,
+        "Data",
+        "SeedData",
+        "hideout.json"
+    );
+    // Execute import
+    await importer.ImportAsync(path);
+    Console.WriteLine("Hideout import complete");
+
+    return;
+}
+
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
