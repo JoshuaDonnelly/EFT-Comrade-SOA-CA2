@@ -86,6 +86,116 @@ namespace CA_2.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("CA_2.Models.HideoutRequirements", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SourceId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("UpgradeId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UpgradeId", "SourceId")
+                        .IsUnique();
+
+                    b.ToTable("HideoutRequirements");
+                });
+
+            modelBuilder.Entity("CA_2.Models.HideoutStation", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ImagePath")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsDisabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("HideoutStations");
+                });
+
+            modelBuilder.Entity("CA_2.Models.HideoutUpgrade", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StationId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StationId", "Level")
+                        .IsUnique();
+
+                    b.ToTable("HideoutUpgrades");
+                });
+
+            modelBuilder.Entity("CA_2.Models.PlayerHideoutProgress", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CurrentLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StationId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StationId");
+
+                    b.HasIndex("UserId", "StationId")
+                        .IsUnique();
+
+                    b.ToTable("PlayerHideoutProgress", t =>
+                        {
+                            t.HasCheckConstraint("CK_PlayerHideoutProgress_CurrentLevel", "\"CurrentLevel\" >= 0");
+                        });
+                });
+
             modelBuilder.Entity("CA_2.Models.PlayerQuestProgress", b =>
                 {
                     b.Property<int>("Id")
@@ -307,6 +417,45 @@ namespace CA_2.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("CA_2.Models.HideoutRequirements", b =>
+                {
+                    b.HasOne("CA_2.Models.HideoutUpgrade", "Upgrade")
+                        .WithMany("Requirements")
+                        .HasForeignKey("UpgradeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Upgrade");
+                });
+
+            modelBuilder.Entity("CA_2.Models.HideoutUpgrade", b =>
+                {
+                    b.HasOne("CA_2.Models.HideoutStation", "Station")
+                        .WithMany("Upgrades")
+                        .HasForeignKey("StationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Station");
+                });
+
+            modelBuilder.Entity("CA_2.Models.PlayerHideoutProgress", b =>
+                {
+                    b.HasOne("CA_2.Models.HideoutStation", "Station")
+                        .WithMany("PlayerProgress")
+                        .HasForeignKey("StationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CA_2.Models.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Station");
+                });
+
             modelBuilder.Entity("CA_2.Models.PlayerQuestProgress", b =>
                 {
                     b.HasOne("CA_2.Models.Quest", "Quest")
@@ -378,6 +527,18 @@ namespace CA_2.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("CA_2.Models.HideoutStation", b =>
+                {
+                    b.Navigation("PlayerProgress");
+
+                    b.Navigation("Upgrades");
+                });
+
+            modelBuilder.Entity("CA_2.Models.HideoutUpgrade", b =>
+                {
+                    b.Navigation("Requirements");
                 });
 
             modelBuilder.Entity("CA_2.Models.Quest", b =>
