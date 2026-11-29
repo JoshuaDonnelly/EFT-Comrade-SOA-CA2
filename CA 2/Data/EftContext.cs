@@ -11,6 +11,12 @@ public class EftContext(DbContextOptions<EftContext> options) : IdentityDbContex
     public DbSet<QuestObjective> QuestObjectives => Set<QuestObjective>();
     
     public DbSet<PlayerQuestProgress> PlayerQuestProgress => Set<PlayerQuestProgress>();
+    
+    // Hideout catalogue
+    public DbSet<HideoutStation> HideoutStations => Set<HideoutStation>();
+    public DbSet<HideoutUpgrade> HideoutUpgrades => Set<HideoutUpgrade>();
+    public DbSet<HideoutRequirements> HideoutRequirements => Set<HideoutRequirements>();
+    public DbSet<PlayerHideoutProgress> PlayerHideoutProgress => Set<PlayerHideoutProgress>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
