@@ -9,5 +9,5 @@ public class HideoutUpgrade
     // null! tells the compiler EF Core will populate this.
     public HideoutStation Station { get; set; } = null!;
     // Requirements needed for this particular upgrade.
-    public List<HideoutRequirement> Requirements { get; set; } = [];
+    public List<HideoutRequirements> Requirements { get; set; } = [];
 }
