@@ -1,6 +1,7 @@
 ﻿namespace CA_2.Services;
 
-public class HideoutOperationResult
+// Possible outcomes of changing hideout progress
+public enum HideoutOperationResult
 {
     
 }
