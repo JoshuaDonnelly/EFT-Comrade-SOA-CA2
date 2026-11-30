@@ -40,7 +40,7 @@ public class PlayerHideoutController (IHideoutService hideoutService) : Controll
         return Ok(result);
     }
     // POST /api/me/hideout/1
-    [HttpGet("{stationId:int}")]
+    [HttpPost("{stationId:int}")]
     public async Task<IActionResult> StartTracking(int stationId)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -60,7 +60,7 @@ public class PlayerHideoutController (IHideoutService hideoutService) : Controll
         };
     }
     // PUT /api/me/hideout/1
-    [HttpGet("{stationId:int}")]
+    [HttpPut("{stationId:int}")]
     public async Task<IActionResult> UpdateProgress(int stationId, [FromBody] UpdateHideoutProgressDto dto)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -80,7 +80,7 @@ public class PlayerHideoutController (IHideoutService hideoutService) : Controll
         };
     }
     // DELETE /api/me/hideout/1
-    [HttpGet("{stationId:int}")]
+    [HttpDelete("{stationId:int}")]
     public async Task<IActionResult> DeleteProgress(int stationId)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);

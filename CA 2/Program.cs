@@ -42,6 +42,12 @@ builder.Services.AddScoped<
 // Register importer for hideout
 builder.Services.AddScoped<HideoutImportService>();
 
+// Register hideout repository
+builder.Services.AddScoped<IHideoutRepository, HideoutRepository>();
+
+// Register hideout service
+builder.Services.AddScoped<IHideoutService, HideoutService>();
+
 // Enable Authorisation
 builder.Services.AddAuthorization();
 

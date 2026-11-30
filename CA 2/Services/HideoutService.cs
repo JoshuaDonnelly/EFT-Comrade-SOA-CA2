@@ -6,7 +6,7 @@ using Npgsql;
 
 namespace CA_2.Services;
 
-public class HideoutService(HideoutRepository repository) : IHideoutService
+public class HideoutService(IHideoutRepository repository) : IHideoutService
 {
     // Unique index
     private const string ProgressUniqueIndex = "IX_PlayerHideoutProgress_UserId_StationId";
