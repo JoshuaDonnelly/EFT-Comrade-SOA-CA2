@@ -1,6 +1,13 @@
 ﻿namespace CA_2.DTOs;
 
-public class HideoutStationDto
-{
-    
-}
+// Full station information
+public record HideoutStationDto
+(
+    int Id,
+    string Name,
+    string Description,
+    string? ImagePath,
+    bool IsDisabled,
+    int MaxLevel,
+    List<HideoutUpgradeDto> Upgrades
+);

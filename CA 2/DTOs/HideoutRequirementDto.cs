@@ -1,6 +1,8 @@
 ﻿namespace CA_2.DTOs;
 
-public class HideoutRequirementDto
-{
-    
-}
+public record HideoutRequirementDto
+(
+    string Type,
+    string Name,
+    int Quantity
+);
