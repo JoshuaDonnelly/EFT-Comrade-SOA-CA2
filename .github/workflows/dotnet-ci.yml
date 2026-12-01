@@ -1,0 +1,55 @@
+﻿
+name: EFT Comrade - Build and Test
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  # allow manual runs 
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and Test .NET API
+
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download repository onto the runner
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Install .NET 10
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # Restore dependencies for the test project
+      - name: Restore dependencies
+        run: dotnet restore "CA_2.Tests/CA_2.Tests.csproj"
+
+      # Compile tests and application together
+      - name: Build application and tests
+        run: dotnet build "CA_2.Tests/CA_2.Tests.csproj" --configuration Release --no-restore
+
+      # Execute all xUnit tests
+      - name: Run unit tests
+        run: dotnet test "CA_2.Tests/CA_2.Tests.csproj" --configuration Release --no-build --logger "trx;LogFileName=test-results.trx" --results-directory TestResults
+
+      # Upload test results even if tests fail
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eft-comrade-test-results
+          path: TestResults/*.trx
+          if-no-files-found: warn

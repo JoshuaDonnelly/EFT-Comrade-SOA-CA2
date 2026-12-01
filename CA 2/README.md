@@ -13,6 +13,7 @@
 | More in-depth repository helper                                                                                                                                                                             | https://www.youtube.com/watch?v=alm5kdsHByg                                                                                                |
 | Infastructure data persistance helper, was particulary useful for my IQuest and IHideout Reposistories                                                                                                      | https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design |                                                                              |
 | Interface and implementation testing helper                                                                                                                                                                 | https://learn.microsoft.com/en-us/ef/core/testing/testing-without-the-database                                                             |
+| CI with .NET, mostly helped with the yml file                                                                                                                                                               | https://docs.github.com/en/actions/tutorials/build-and-test-code/net                                                                       |
 ---
 # Evidence of Postman working on my Quests Endpoint
 ![img.png](img.png)
