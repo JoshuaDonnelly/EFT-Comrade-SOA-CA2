@@ -26,4 +26,10 @@
         <PackageReference Include="Scalar.AspNetCore" Version="3.0.2" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Content Include="..\CA_2.Tests\CA_2.Tests.csproj">
+        <Link>CA_2.Tests.csproj</Link>
+      </Content>
+    </ItemGroup>
+
 </Project>

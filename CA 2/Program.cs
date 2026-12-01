@@ -48,6 +48,17 @@ builder.Services.AddScoped<IHideoutRepository, HideoutRepository>();
 // Register hideout service
 builder.Services.AddScoped<IHideoutService, HideoutService>();
 
+// Allow the frontend to call this API
+builder.Services.AddCors(opt =>
+{
+    opt.AddPolicy("ReactFrontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 // Enable Authorisation
 builder.Services.AddAuthorization();
 
@@ -106,6 +117,8 @@ app.UseHttpsRedirection();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseCors("ReactFrontend");
 
 app.MapControllers();
 
