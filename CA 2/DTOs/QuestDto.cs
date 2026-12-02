@@ -8,5 +8,6 @@ public record QuestDto
     int Experience,
     string? WikiUrl,
     List<UnlockedItemDto> Unlocks,
-    List<QuestReputationDto> Reputation
+    List<QuestReputationDto> Reputation,
+    List<QuestObjectiveDto> Objectives
 );

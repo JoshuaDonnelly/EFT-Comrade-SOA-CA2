@@ -34,6 +34,15 @@ namespace CA_2.Controllers
                     reward.ReputationChange
                 ))
                 .ToList();
+            
+            var objectives = quest.Objectives
+                .OrderBy(o => o.Id)
+                .Select(o => new QuestObjectiveDto(
+                    o.Type,
+                    o.Target,
+                    o.RequiredAmount
+                ))
+                .ToList();
 
             // Construct the complete QuestDto.
             return new QuestDto(
@@ -43,7 +52,8 @@ namespace CA_2.Controllers
                 quest.Experience,
                 quest.WikiUrl,
                 unlocks,
-                reputation
+                reputation,
+                objectives
             );
         }
 
@@ -56,6 +66,7 @@ namespace CA_2.Controllers
                 .AsNoTracking()
                 .Include(q => q.Unlocks)
                 .Include(q => q.ReputationRewards)
+                .Include(q => q.Objectives)
                 // Avoid multiplying rows 
                 .AsSplitQuery()
                 .OrderBy(q => q.Id)
@@ -79,6 +90,7 @@ namespace CA_2.Controllers
                 .AsNoTracking()
                 .Include(q => q.Unlocks)
                 .Include(q => q.ReputationRewards)
+                .Include(q => q.Objectives)
                 .AsSplitQuery()
                 .FirstOrDefaultAsync(q => q.Id == id);
             
