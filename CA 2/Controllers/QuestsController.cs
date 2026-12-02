@@ -8,57 +8,85 @@ using Microsoft.EntityFrameworkCore;
 using CA_2.Data;
 using CA_2.DTOs;
 using CA_2.Models;
+using CA_2.Services;
 
 namespace CA_2.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class QuestsController(EftContext context) : ControllerBase
+    public class QuestsController(EftContext context, ItemLookupService itemLookupService) : ControllerBase
     {
+        private QuestDto ToDto(Quest quest)
+        {
+            var unlocks = quest.Unlocks
+                .Select(unlock =>
+                {
+                    var item = itemLookupService.GetItem(unlock.ItemId);
+
+                    return new UnlockedItemDto(unlock.ItemId, item?.Name ?? unlock.ItemId,
+                        item?.ShortName ?? unlock.ItemId);
+                })
+                .ToList();
+
+            var reputation = quest.ReputationRewards
+                .Select(reward => new QuestReputationDto(
+                    reward.TraderId,
+                    reward.ReputationChange
+                ))
+                .ToList();
+
+            // Construct the complete QuestDto.
+            return new QuestDto(
+                quest.Id,
+                quest.Title,
+                quest.RequiredLevel,
+                quest.Experience,
+                quest.WikiUrl,
+                unlocks,
+                reputation
+            );
+        }
+
         // GET: api/Quests
         [HttpGet]
         public async Task<ActionResult<List<QuestDto>>> GetQuests()
         {
-            // retrieve quests from the DB
+            // Retrieve all quests and their related reward data.
             var quests = await context.Quests
-                    
-                // Disable tracking as this endpoint is readonly
                 .AsNoTracking()
-                
-                // Convert quest entities to QuestDto
-                .Select(q => new QuestDto(
-                    q.Id,
-                    q.Title,
-                    q.RequiredLevel,
-                    q.Experience))
-                
+                .Include(q => q.Unlocks)
+                .Include(q => q.ReputationRewards)
+                // Avoid multiplying rows 
+                .AsSplitQuery()
+                .OrderBy(q => q.Id)
+
                 .ToListAsync();
-            
-            return Ok(quests);
+
+            // Map entities to DTOs
+            var questDtos = quests
+                .Select(ToDto)
+                .ToList();
+
+            return Ok(questDtos);
         }
 
         // GET: api/Quests/5
         [HttpGet("{id:int}")]
         public async Task<ActionResult<QuestDto>> GetQuest(int id)
         {
-            // Find quests with matching ID
+            // Retrieve the quest with the ID
             var quest = await context.Quests
                 .AsNoTracking()
-                .Where(q => q.Id == id)
-                .Select(q => new QuestDto(
-                    q.Id,
-                    q.Title,
-                    q.RequiredLevel,
-                    q.Experience
-                    ))
-                .FirstOrDefaultAsync();
-
+                .Include(q => q.Unlocks)
+                .Include(q => q.ReputationRewards)
+                .AsSplitQuery()
+                .FirstOrDefaultAsync(q => q.Id == id);
+            
             if (quest is null)
-            {
                 return NotFound("Quest not found");
-            }
 
-            return Ok(quest);
+            // Return the full quest
+            return Ok(ToDto(quest));
         }
     }
 }

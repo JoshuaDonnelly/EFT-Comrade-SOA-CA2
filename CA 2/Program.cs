@@ -48,6 +48,8 @@ builder.Services.AddScoped<IHideoutRepository, HideoutRepository>();
 // Register hideout service
 builder.Services.AddScoped<IHideoutService, HideoutService>();
 
+builder.Services.AddSingleton<ItemLookupService>();
+
 // Allow the frontend to call this API
 builder.Services.AddCors(opt =>
 {

@@ -5,5 +5,8 @@ public record QuestDto
     int Id,
     string Title,
     int RequiredLevel,
-    int Experience
+    int Experience,
+    string? WikiUrl,
+    List<UnlockedItemDto> Unlocks,
+    List<QuestReputationDto> Reputation
 );

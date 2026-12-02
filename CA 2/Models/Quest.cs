@@ -9,6 +9,10 @@ public class Quest
     public int TraderId { get; set; }
     public int RequiredLevel { get; set; }
     public int Experience { get; set; }
+    
+    public string? WikiUrl { get; set; }
+    public List<QuestReputationReward> ReputationRewards { get; set; } = [];
 
     public List<QuestObjective> Objectives { get; set; } = new();
+    public List<QuestUnlock> Unlocks { get; set; } = [];
 }

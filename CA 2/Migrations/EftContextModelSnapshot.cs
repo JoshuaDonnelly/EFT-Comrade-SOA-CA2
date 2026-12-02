@@ -249,6 +249,9 @@ namespace CA_2.Migrations
                     b.Property<int>("TraderId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("WikiUrl")
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
 
                     b.HasIndex("GameId");
@@ -283,6 +286,55 @@ namespace CA_2.Migrations
                     b.HasIndex("QuestId");
 
                     b.ToTable("QuestObjectives");
+                });
+
+            modelBuilder.Entity("CA_2.Models.QuestReputationReward", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("QuestId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("ReputationChange")
+                        .HasPrecision(8, 4)
+                        .HasColumnType("numeric(8,4)");
+
+                    b.Property<int>("TraderId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestId", "TraderId")
+                        .IsUnique();
+
+                    b.ToTable("QuestReputationRewards");
+                });
+
+            modelBuilder.Entity("CA_2.Models.QuestUnlock", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ItemId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("QuestId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestId", "ItemId")
+                        .IsUnique();
+
+                    b.ToTable("QuestUnlocks");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -478,6 +530,28 @@ namespace CA_2.Migrations
                     b.Navigation("Quest");
                 });
 
+            modelBuilder.Entity("CA_2.Models.QuestReputationReward", b =>
+                {
+                    b.HasOne("CA_2.Models.Quest", "Quest")
+                        .WithMany("ReputationRewards")
+                        .HasForeignKey("QuestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Quest");
+                });
+
+            modelBuilder.Entity("CA_2.Models.QuestUnlock", b =>
+                {
+                    b.HasOne("CA_2.Models.Quest", "Quest")
+                        .WithMany("Unlocks")
+                        .HasForeignKey("QuestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Quest");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -544,6 +618,10 @@ namespace CA_2.Migrations
             modelBuilder.Entity("CA_2.Models.Quest", b =>
                 {
                     b.Navigation("Objectives");
+
+                    b.Navigation("ReputationRewards");
+
+                    b.Navigation("Unlocks");
                 });
 #pragma warning restore 612, 618
         }

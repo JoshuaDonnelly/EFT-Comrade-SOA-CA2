@@ -17,6 +17,10 @@ public class EftContext(DbContextOptions<EftContext> options) : IdentityDbContex
     public DbSet<HideoutUpgrade> HideoutUpgrades => Set<HideoutUpgrade>();
     public DbSet<HideoutRequirements> HideoutRequirements => Set<HideoutRequirements>();
     public DbSet<PlayerHideoutProgress> PlayerHideoutProgress => Set<PlayerHideoutProgress>();
+    
+    // Quest unlock service and reputation
+    public DbSet<QuestUnlock> QuestUnlocks => Set<QuestUnlock>();
+    public DbSet<QuestReputationReward> QuestReputationRewards => Set<QuestReputationReward>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -102,5 +106,33 @@ public class EftContext(DbContextOptions<EftContext> options) : IdentityDbContex
                 "CK_PlayerHideoutProgress_CurrentLevel",
                 "\"CurrentLevel\" >= 0"
             ));
+        
+        // Quest unlock
+        modelBuilder.Entity<QuestUnlock>()
+            .HasOne(u => u.Quest)
+            .WithMany(q => q.Unlocks)
+            .HasForeignKey(u => u.QuestId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<QuestUnlock>()
+            .HasIndex(u => new { u.QuestId, u.ItemId })
+            .IsUnique();
+        
+        // Reputation
+        modelBuilder.Entity<QuestReputationReward>()
+            .HasOne(r => r.Quest)
+            .WithMany(q => q.ReputationRewards)
+            .HasForeignKey(r => r.QuestId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // A quest has one reputation change
+        modelBuilder.Entity<QuestReputationReward>()
+            .HasIndex(r => new { r.QuestId, r.TraderId })
+            .IsUnique();
+
+        // PostgreSQL decimal precision
+        modelBuilder.Entity<QuestReputationReward>()
+            .Property(r => r.ReputationChange)
+            .HasPrecision(8, 4);
     }
 }
