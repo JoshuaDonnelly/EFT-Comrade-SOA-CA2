@@ -406,3 +406,5 @@ C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA_2.Tests\obj\Debug\net10.0\re
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA_2.Tests\obj\Debug\net10.0\CA_2.Tests.pdb
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA_2.Tests\obj\Debug\net10.0\CA_2.Tests.genruntimeconfig.cache
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA_2.Tests\obj\Debug\net10.0\ref\CA_2.Tests.dll
+C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA_2.Tests\bin\Debug\net10.0\Data\SeedData\items.en.json
+C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA_2.Tests\bin\Debug\net10.0\eft-comrade-openapi.json

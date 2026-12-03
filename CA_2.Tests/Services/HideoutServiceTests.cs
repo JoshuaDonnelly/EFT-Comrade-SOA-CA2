@@ -2,6 +2,7 @@
 using CA_2.Repositories;
 using CA_2.Services;
 using Microsoft.Identity.Client;
+using Microsoft.AspNetCore.Hosting;
 using Moq;
 using Xunit;
 
@@ -9,9 +10,11 @@ namespace CA_2.Tests.Services;
 
 public class HideoutServiceTests
 {
+    
     [Fact]
     public async Task StartTracking_UnknownStation()
     {
+        
         // Arrange - Create fake repo
         var mockRepository = new Mock<IHideoutRepository>();
         
@@ -19,8 +22,8 @@ public class HideoutServiceTests
         mockRepository
             .Setup(r => r.GetStationAsync(999))
             .ReturnsAsync((HideoutStation?)null);
-            
-        var service = new HideoutService(mockRepository.Object);
+
+        var service = new HideoutService(mockRepository.Object,  null!);
         
         // Act - attempt to track this station
         var result = await service.StartTrackingAsync("test-user", 999);
@@ -73,7 +76,7 @@ public class HideoutServiceTests
             .Callback<PlayerHideoutProgress>(p => savedProgress = p)
             .Returns(Task.CompletedTask);
         
-        var service = new HideoutService(mockRepository.Object);
+        var service = new HideoutService(mockRepository.Object, null!);
         
         // Act: start tracking
         var result = await service.StartTrackingAsync("test-user", 1);
@@ -120,7 +123,7 @@ public class HideoutServiceTests
             .Setup(r => r.GetProgressAsync("test-user", 1))
             .ReturnsAsync(progress);
         
-        var service = new HideoutService(mockRepository.Object);
+        var service = new HideoutService(mockRepository.Object,  null!);
         
         // Act - try to set a level that doesnt exist
         var result = await service.UpdateProgressAsync("test-user", 1, 999);
