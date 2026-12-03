@@ -6,12 +6,12 @@ using Npgsql;
 
 namespace CA_2.Services;
 
-public class HideoutService(IHideoutRepository repository) : IHideoutService
+public class HideoutService(IHideoutRepository repository, ItemLookupService itemLookupService) : IHideoutService
 {
     // Unique index
     private const string ProgressUniqueIndex = "IX_PlayerHideoutProgress_UserId_StationId";
 
-        public static HideoutStationDto ToStationDto(HideoutStation station)
+        private HideoutStationDto ToStationDto(HideoutStation station)
         {
             // Convert upgrades and requirements into DTOs
             var upgrades = station.Upgrades
@@ -23,7 +23,9 @@ public class HideoutService(IHideoutRepository repository) : IHideoutService
                         .OrderBy(r => r.Id)
                         .Select(r => new HideoutRequirementDto(
                             r.Type,
-                            r.Name,
+                            r.Type.Equals("item", StringComparison.OrdinalIgnoreCase)
+                                ? itemLookupService.GetItem(r.Name)?.Name ?? r.Name
+                                : r.Name,
                             r.Quantity
                         ))
                         .ToList()
