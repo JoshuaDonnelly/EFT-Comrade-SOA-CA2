@@ -37,11 +37,30 @@ namespace CA_2.Controllers
             
             var objectives = quest.Objectives
                 .OrderBy(o => o.Id)
-                .Select(o => new QuestObjectiveDto(
-                    o.Type,
-                    o.Target,
-                    o.RequiredAmount
-                ))
+                .Select(o =>
+                {
+                    // Keep the original target unless an item is found
+                    string target = o.Target;
+
+                    // Only attempt to resolve collect objectives
+                    if (string.Equals(
+                            o.Type,
+                            "collect",
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        // Look up the target ID in items.en.json
+                        var item = itemLookupService.GetItem(o.Target);
+
+                        // Use the readable item name if found
+                        target = item?.Name ?? o.Target;
+                    }
+
+                    return new QuestObjectiveDto(
+                        o.Type,
+                        target,
+                        o.RequiredAmount
+                    );
+                })
                 .ToList();
 
             // Construct the complete QuestDto.
