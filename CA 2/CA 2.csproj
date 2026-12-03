@@ -6,6 +6,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <RootNamespace>CA_2</RootNamespace>
       <UserSecretsId>1d137cbc-a990-47cf-87a6-aa8c8b362261</UserSecretsId>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
     <ItemGroup>

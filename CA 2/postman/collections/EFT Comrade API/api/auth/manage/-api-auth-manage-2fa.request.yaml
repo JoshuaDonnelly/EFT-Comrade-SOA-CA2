@@ -1,0 +1,21 @@
+$kind: http-request
+name: /api/auth/manage/2fa
+description: ""
+url: "{{baseUrl}}/api/auth/manage/2fa"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "enable": null,
+      "twoFactorCode": null,
+      "resetSharedKey": true,
+      "resetRecoveryCodes": true,
+      "forgetMachine": true
+    }
+settings: {}
+examples: ./.resources/-api-auth-manage-2fa.resources/examples
+order: 1000

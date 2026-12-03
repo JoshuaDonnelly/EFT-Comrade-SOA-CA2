@@ -1,0 +1,18 @@
+$kind: http-request
+name: /api/auth/register
+description: ""
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/problem+json
+body:
+  type: json
+  content: |-
+    {
+      "email": "string",
+      "password": "string"
+    }
+settings: {}
+examples: ./.resources/-api-auth-register.resources/examples
+order: 1000

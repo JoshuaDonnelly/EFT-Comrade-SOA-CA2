@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/me/hideout/:stationId"
+  method: GET
+  headers:
+    Accept: text/plain
+  pathVariables:
+    - key: stationId
+      value: "22714"
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "stationId": -139693210,
+        "stationName": "string",
+        "currentLevel": 0,
+        "maxLevel": 68918540,
+        "updatedAt": "1948-06-02T01:20:22.734Z"
+      }
+order: 1000

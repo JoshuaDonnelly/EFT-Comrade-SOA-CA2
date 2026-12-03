@@ -1,0 +1,104 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/hideout/stations"
+  method: GET
+  headers:
+    Accept: text/plain
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 0,
+          "name": "string",
+          "description": "string",
+          "imagePath": null,
+          "isDisabled": true,
+          "maxLevel": 0,
+          "upgrades": [
+            {
+              "id": 0,
+              "level": 0,
+              "requirements": [
+                {
+                  "type": "string",
+                  "name": "string",
+                  "quantity": 0
+                },
+                {
+                  "type": "string",
+                  "name": "string",
+                  "quantity": -26354741
+                }
+              ]
+            },
+            {
+              "id": -409291562,
+              "level": 8230449,
+              "requirements": [
+                {
+                  "type": "string",
+                  "name": "string",
+                  "quantity": 0
+                },
+                {
+                  "type": "string",
+                  "name": "string",
+                  "quantity": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 617663666,
+          "name": "string",
+          "description": "string",
+          "imagePath": null,
+          "isDisabled": true,
+          "maxLevel": 0,
+          "upgrades": [
+            {
+              "id": 14,
+              "level": -4766425,
+              "requirements": [
+                {
+                  "type": "string",
+                  "name": "string",
+                  "quantity": -77384
+                },
+                {
+                  "type": "string",
+                  "name": "string",
+                  "quantity": 9
+                }
+              ]
+            },
+            {
+              "id": -33459475,
+              "level": -3399899776,
+              "requirements": [
+                {
+                  "type": "string",
+                  "name": "string",
+                  "quantity": 169366
+                },
+                {
+                  "type": "string",
+                  "name": "string",
+                  "quantity": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+order: 1000

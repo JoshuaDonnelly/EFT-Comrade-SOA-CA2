@@ -1,0 +1,20 @@
+$kind: http-request
+name: Map Identity Api-/api/auth/confirm Email
+description: ""
+url: "{{baseUrl}}/api/auth/confirmEmail?userId=string&code=string&changedEmail=string"
+method: GET
+queryParams:
+  - key: userId
+    value: string
+    disabled: false
+    description: "(Required) "
+  - key: code
+    value: string
+    disabled: false
+    description: "(Required) "
+  - key: changedEmail
+    value: string
+    disabled: false
+settings: {}
+examples: ./.resources/Map Identity Api-api-auth-confirm Email.resources/examples
+order: 4000

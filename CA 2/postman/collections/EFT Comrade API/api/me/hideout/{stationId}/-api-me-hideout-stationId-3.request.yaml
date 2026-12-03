@@ -1,0 +1,13 @@
+$kind: http-request
+name: /api/me/hideout/:stationId
+description: ""
+url: "{{baseUrl}}/api/me/hideout/:stationId"
+method: DELETE
+pathVariables:
+  - key: stationId
+    value: "22714"
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/-api-me-hideout-stationId-3.resources/examples
+order: 4000

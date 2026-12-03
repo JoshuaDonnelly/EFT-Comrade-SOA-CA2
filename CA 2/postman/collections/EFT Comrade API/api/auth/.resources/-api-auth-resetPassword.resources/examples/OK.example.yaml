@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/resetPassword"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "email": "string",
+        "resetCode": "string",
+        "newPassword": "string"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/plain
+  body:
+    type: text
+    content: ""
+order: 1000

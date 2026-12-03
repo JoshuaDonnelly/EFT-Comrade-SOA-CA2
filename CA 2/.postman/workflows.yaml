@@ -1,0 +1,4 @@
+workflows:
+  syncSpecToCollection:
+    - spec: ../eft-comrade-openapi.json
+      collection: ../postman/collections/EFT Comrade API

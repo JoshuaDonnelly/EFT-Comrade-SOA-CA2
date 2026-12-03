@@ -1,0 +1,10 @@
+$kind: http-request
+name: /api/Quests
+description: ""
+url: "{{baseUrl}}/api/Quests"
+method: GET
+headers:
+  Accept: text/plain
+settings: {}
+examples: ./.resources/-api-Quests.resources/examples
+order: 1000

@@ -1,0 +1,21 @@
+$kind: http-request
+name: /api/me/quests/:questId
+description: ""
+url: "{{baseUrl}}/api/me/quests/:questId"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: questId
+    value: "22714"
+    disabled: false
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    {
+      "status": "string"
+    }
+settings: {}
+examples: ./.resources/-api-me-quests-questId-2.resources/examples
+order: 3000

@@ -1,0 +1,102 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/Quests"
+  method: GET
+  headers:
+    Accept: text/plain
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 8384674233,
+          "title": "string",
+          "requiredLevel": 0,
+          "experience": 91,
+          "wikiUrl": null,
+          "unlocks": [
+            {
+              "id": "string",
+              "name": "string",
+              "shortName": "string"
+            },
+            {
+              "id": "string",
+              "name": "string",
+              "shortName": "string"
+            }
+          ],
+          "reputation": [
+            {
+              "traderId": -15073711175,
+              "reputationChange": 17673008652.71269
+            },
+            {
+              "traderId": 0,
+              "reputationChange": 13
+            }
+          ],
+          "objectives": [
+            {
+              "type": "string",
+              "target": "string",
+              "requiredAmount": "-3"
+            },
+            {
+              "type": "string",
+              "target": "string",
+              "requiredAmount": "-0"
+            }
+          ]
+        },
+        {
+          "id": -8388417498,
+          "title": "string",
+          "requiredLevel": 0,
+          "experience": 0,
+          "wikiUrl": null,
+          "unlocks": [
+            {
+              "id": "string",
+              "name": "string",
+              "shortName": "string"
+            },
+            {
+              "id": "string",
+              "name": "string",
+              "shortName": "string"
+            }
+          ],
+          "reputation": [
+            {
+              "traderId": 0,
+              "reputationChange": 0.43352
+            },
+            {
+              "traderId": 816368455,
+              "reputationChange": 0
+            }
+          ],
+          "objectives": [
+            {
+              "type": "string",
+              "target": "string",
+              "requiredAmount": "2522"
+            },
+            {
+              "type": "string",
+              "target": "string",
+              "requiredAmount": "0"
+            }
+          ]
+        }
+      ]
+order: 1000

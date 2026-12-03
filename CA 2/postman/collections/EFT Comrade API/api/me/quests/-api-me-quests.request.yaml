@@ -1,0 +1,8 @@
+$kind: http-request
+name: /api/me/quests
+description: ""
+url: "{{baseUrl}}/api/me/quests"
+method: GET
+settings: {}
+examples: ./.resources/-api-me-quests.resources/examples
+order: 1000

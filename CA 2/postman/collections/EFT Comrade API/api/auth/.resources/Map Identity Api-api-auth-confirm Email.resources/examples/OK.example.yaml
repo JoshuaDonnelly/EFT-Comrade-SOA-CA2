@@ -1,0 +1,20 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/confirmEmail?userId=string&code=string&changedEmail=string"
+  method: GET
+  queryParams:
+    userId: string
+    code: string
+    changedEmail: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/plain
+  body:
+    type: text
+    content: ""
+order: 1000

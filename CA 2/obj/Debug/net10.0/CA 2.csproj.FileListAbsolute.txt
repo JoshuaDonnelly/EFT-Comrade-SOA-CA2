@@ -312,6 +312,10 @@ C:\Users\joshu\RiderProjects\CA 2\CA 2\bin\Debug\net10.0\runtimes\win-x86\native
 C:\Users\joshu\RiderProjects\CA 2\CA 2\bin\Debug\net10.0\runtimes\win\lib\net10.0\System.Security.Cryptography.Pkcs.dll
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\appsettings.Development.json
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\appsettings.json
+C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Data\SeedData\hideout.json
+C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Data\SeedData\items.en.json
+C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Data\SeedData\quests.json
+C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\eft-comrade-openapi.json
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\CA 2.staticwebassets.endpoints.json
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\CA 2.exe
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\CA 2.deps.json
@@ -321,6 +325,7 @@ C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\CA 2.pdb
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Azure.Core.dll
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Azure.Identity.dll
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Humanizer.dll
+C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Microsoft.AspNetCore.Razor.Language.dll
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
@@ -606,6 +611,8 @@ C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.Ass
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.csproj.CoreCompileInputs.cache
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.RazorAssemblyInfo.cache
+C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.RazorAssemblyInfo.cs
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.sourcelink.json
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\rjimswa.dswa.cache.json
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
@@ -622,10 +629,5 @@ C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\refint\C
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.pdb
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.genruntimeconfig.cache
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\ref\CA 2.dll
-C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Data\SeedData\quests.json
-C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.RazorAssemblyInfo.cache
-C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.RazorAssemblyInfo.cs
-C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
-C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Data\SeedData\hideout.json
-C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\eft-comrade-openapi.json
-C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\Data\SeedData\items.en.json
+C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\CA 2.xml
+C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.xml

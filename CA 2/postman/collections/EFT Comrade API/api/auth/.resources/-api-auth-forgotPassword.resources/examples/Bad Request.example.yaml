@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/forgotPassword"
+  method: POST
+  headers:
+    Accept: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "string"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "type": null,
+        "title": null,
+        "status": "0",
+        "detail": null,
+        "instance": null,
+        "errors": {
+          "key_0": [
+            "string",
+            "string"
+          ]
+        }
+      }
+order: 2000

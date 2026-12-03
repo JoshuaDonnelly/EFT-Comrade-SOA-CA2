@@ -1,0 +1,13 @@
+$kind: http-request
+name: /api/me/quests/:questId
+description: ""
+url: "{{baseUrl}}/api/me/quests/:questId"
+method: GET
+pathVariables:
+  - key: questId
+    value: "22714"
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/-api-me-quests-questId.resources/examples
+order: 1000

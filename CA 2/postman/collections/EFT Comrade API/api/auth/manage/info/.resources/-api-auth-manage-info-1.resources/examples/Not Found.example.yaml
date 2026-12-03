@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/manage/info"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "newEmail": null,
+        "newPassword": null,
+        "oldPassword": null
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: text/plain
+  body:
+    type: text
+    content: ""
+order: 3000

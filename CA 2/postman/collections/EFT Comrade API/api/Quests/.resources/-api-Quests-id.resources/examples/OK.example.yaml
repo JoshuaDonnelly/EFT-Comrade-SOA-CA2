@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/Quests/:id"
+  method: GET
+  headers:
+    Accept: text/plain
+  pathVariables:
+    - key: id
+      value: "22714"
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 3561,
+        "title": "string",
+        "requiredLevel": -6197,
+        "experience": 3756390,
+        "wikiUrl": null,
+        "unlocks": [
+          {
+            "id": "string",
+            "name": "string",
+            "shortName": "string"
+          },
+          {
+            "id": "string",
+            "name": "string",
+            "shortName": "string"
+          }
+        ],
+        "reputation": [
+          {
+            "traderId": 99095983,
+            "reputationChange": 8818213
+          },
+          {
+            "traderId": 0,
+            "reputationChange": 3818819.45065
+          }
+        ],
+        "objectives": [
+          {
+            "type": "string",
+            "target": "string",
+            "requiredAmount": "0"
+          },
+          {
+            "type": "string",
+            "target": "string",
+            "requiredAmount": "-230242"
+          }
+        ]
+      }
+order: 1000

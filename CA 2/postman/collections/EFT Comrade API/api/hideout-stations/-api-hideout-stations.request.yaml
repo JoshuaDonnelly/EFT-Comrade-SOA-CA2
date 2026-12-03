@@ -1,0 +1,10 @@
+$kind: http-request
+name: /api/hideout/stations
+description: ""
+url: "{{baseUrl}}/api/hideout/stations"
+method: GET
+headers:
+  Accept: text/plain
+settings: {}
+examples: ./.resources/-api-hideout-stations.resources/examples
+order: 1000

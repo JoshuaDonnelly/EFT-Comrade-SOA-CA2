@@ -506,26 +506,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/HideoutProgressDto"
-                  }
+                  "$ref": "#/components/schemas/HideoutProgressDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/HideoutProgressDto"
-                  }
+                  "$ref": "#/components/schemas/HideoutProgressDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/HideoutProgressDto"
-                  }
+                  "$ref": "#/components/schemas/HideoutProgressDto"
                 }
               }
             }
@@ -1131,7 +1122,11 @@
           "id",
           "title",
           "requiredLevel",
-          "experience"
+          "experience",
+          "wikiUrl",
+          "unlocks",
+          "reputation",
+          "objectives"
         ],
         "type": "object",
         "properties": {
@@ -1161,6 +1156,80 @@
               "string"
             ],
             "format": "int32"
+          },
+          "wikiUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "unlocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnlockedItemDto"
+            }
+          },
+          "reputation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuestReputationDto"
+            }
+          },
+          "objectives": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuestObjectiveDto"
+            }
+          }
+        }
+      },
+      "QuestObjectiveDto": {
+        "required": [
+          "type",
+          "target",
+          "requiredAmount"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "requiredAmount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "QuestReputationDto": {
+        "required": [
+          "traderId",
+          "reputationChange"
+        ],
+        "type": "object",
+        "properties": {
+          "traderId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "reputationChange": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
           }
         }
       },
@@ -1280,6 +1349,25 @@
           },
           "isMachineRemembered": {
             "type": "boolean"
+          }
+        }
+      },
+      "UnlockedItemDto": {
+        "required": [
+          "id",
+          "name",
+          "shortName"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "shortName": {
+            "type": "string"
           }
         }
       },

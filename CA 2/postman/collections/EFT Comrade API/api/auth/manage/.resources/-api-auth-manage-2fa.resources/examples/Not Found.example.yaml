@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/manage/2fa"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "enable": null,
+        "twoFactorCode": null,
+        "resetSharedKey": true,
+        "resetRecoveryCodes": true,
+        "forgetMachine": true
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: text/plain
+  body:
+    type: text
+    content: ""
+order: 3000

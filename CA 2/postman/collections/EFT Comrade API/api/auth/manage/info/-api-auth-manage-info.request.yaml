@@ -1,0 +1,10 @@
+$kind: http-request
+name: /api/auth/manage/info
+description: ""
+url: "{{baseUrl}}/api/auth/manage/info"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/-api-auth-manage-info.resources/examples
+order: 1000

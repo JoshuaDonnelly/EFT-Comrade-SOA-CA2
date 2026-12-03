@@ -11,8 +11,22 @@ namespace CA_2.Controllers;
 [Route("api/me/hideout")]
 public class PlayerHideoutController (IHideoutService hideoutService) : ControllerBase
 {
-    // GET /api/me/hideout
+    /// <summary>
+    /// Retrieves the all player's progress for all hideout stations.
+    /// </summary>
+    /// <remarks>
+    /// The player must be authenticated and must already
+    /// be tracking the stations.
+    /// </remarks>
+    /// <response code="200">
+    /// Successfully retrieved the all the player's progress.
+    /// </response>
+    /// <response code="401">
+    /// The player is not authenticated.
+    /// </response>
     [HttpGet]
+    [ProducesResponseType(typeof(List<HideoutProgressDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<List<HideoutProgressDto>>> GetAll()
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -24,8 +38,29 @@ public class PlayerHideoutController (IHideoutService hideoutService) : Controll
         
         return Ok(result);
     }
-    // GET api/me/hideout/1
+    /// <summary>
+    /// Retrieves the player's progress for a hideout station.
+    /// </summary>
+    /// <remarks>
+    /// The player must be authenticated and must already
+    /// be tracking the specified station.
+    /// </remarks>
+    /// <param name="stationId">
+    /// The unique ID of the hideout station.
+    /// </param>
+    /// <response code="200">
+    /// Successfully retrieved the player's progress.
+    /// </response>
+    /// <response code="401">
+    /// The player is not authenticated.
+    /// </response>
+    /// <response code="404">
+    /// The station is not being tracked.
+    /// </response>
     [HttpGet("{stationId:int}")]
+    [ProducesResponseType(typeof(HideoutProgressDto), 200)]
+    [ProducesResponseType(401)]
+    [ProducesResponseType(404)]
     public async Task<ActionResult<HideoutProgressDto>> GetById(int stationId)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);

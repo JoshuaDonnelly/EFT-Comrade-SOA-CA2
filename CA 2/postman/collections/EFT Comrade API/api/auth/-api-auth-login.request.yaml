@@ -1,0 +1,23 @@
+$kind: http-request
+name: /api/auth/login
+description: ""
+url: "{{baseUrl}}/api/auth/login?useCookies=true&useSessionCookies=true"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+queryParams:
+  useCookies: "true"
+  useSessionCookies: "true"
+body:
+  type: json
+  content: |-
+    {
+      "email": "string",
+      "password": "string",
+      "twoFactorCode": null,
+      "twoFactorRecoveryCode": null
+    }
+settings: {}
+examples: ./.resources/-api-auth-login.resources/examples
+order: 2000

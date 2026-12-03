@@ -1,0 +1,21 @@
+$kind: http-request
+name: /api/me/hideout/:stationId
+description: ""
+url: "{{baseUrl}}/api/me/hideout/:stationId"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: stationId
+    value: "22714"
+    disabled: false
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    {
+      "currentLevel": "0"
+    }
+settings: {}
+examples: ./.resources/-api-me-hideout-stationId-2.resources/examples
+order: 3000

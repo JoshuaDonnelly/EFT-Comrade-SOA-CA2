@@ -1,0 +1,65 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/hideout/stations/:stationId"
+  method: GET
+  headers:
+    Accept: text/plain
+  pathVariables:
+    - key: stationId
+      value: "22714"
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": -7691925,
+        "name": "string",
+        "description": "string",
+        "imagePath": null,
+        "isDisabled": false,
+        "maxLevel": 0,
+        "upgrades": [
+          {
+            "id": 455023095,
+            "level": 3116029,
+            "requirements": [
+              {
+                "type": "string",
+                "name": "string",
+                "quantity": 0
+              },
+              {
+                "type": "string",
+                "name": "string",
+                "quantity": 0
+              }
+            ]
+          },
+          {
+            "id": 0,
+            "level": 0,
+            "requirements": [
+              {
+                "type": "string",
+                "name": "string",
+                "quantity": 96
+              },
+              {
+                "type": "string",
+                "name": "string",
+                "quantity": 0
+              }
+            ]
+          }
+        ]
+      }
+order: 1000

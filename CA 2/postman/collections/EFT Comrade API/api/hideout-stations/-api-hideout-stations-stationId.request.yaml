@@ -1,0 +1,15 @@
+$kind: http-request
+name: /api/hideout/stations/:stationId
+description: ""
+url: "{{baseUrl}}/api/hideout/stations/:stationId"
+method: GET
+headers:
+  Accept: text/plain
+pathVariables:
+  - key: stationId
+    value: "22714"
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/-api-hideout-stations-stationId.resources/examples
+order: 2000

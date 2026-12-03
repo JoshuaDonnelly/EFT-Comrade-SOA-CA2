@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/login?useCookies=true&useSessionCookies=true"
+  method: POST
+  headers:
+    Accept: application/json
+  queryParams:
+    useCookies: "true"
+    useSessionCookies: "true"
+  body:
+    type: json
+    content: |-
+      {
+        "email": "string",
+        "password": "string",
+        "twoFactorCode": null,
+        "twoFactorRecoveryCode": null
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "accessToken": "string",
+        "expiresIn": -442795,
+        "refreshToken": "string",
+        "tokenType": null
+      }
+order: 1000

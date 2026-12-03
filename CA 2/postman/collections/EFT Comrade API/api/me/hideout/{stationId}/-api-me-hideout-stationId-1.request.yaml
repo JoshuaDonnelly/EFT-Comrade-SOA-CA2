@@ -1,0 +1,13 @@
+$kind: http-request
+name: /api/me/hideout/:stationId
+description: ""
+url: "{{baseUrl}}/api/me/hideout/:stationId"
+method: POST
+pathVariables:
+  - key: stationId
+    value: "22714"
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/-api-me-hideout-stationId-1.resources/examples
+order: 2000

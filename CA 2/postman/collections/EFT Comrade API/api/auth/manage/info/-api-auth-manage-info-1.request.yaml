@@ -1,0 +1,19 @@
+$kind: http-request
+name: /api/auth/manage/info
+description: ""
+url: "{{baseUrl}}/api/auth/manage/info"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "newEmail": null,
+      "newPassword": null,
+      "oldPassword": null
+    }
+settings: {}
+examples: ./.resources/-api-auth-manage-info-1.resources/examples
+order: 2000

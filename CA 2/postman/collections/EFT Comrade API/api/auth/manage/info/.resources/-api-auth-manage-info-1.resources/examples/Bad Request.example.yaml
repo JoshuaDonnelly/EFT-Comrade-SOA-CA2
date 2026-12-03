@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/manage/info"
+  method: POST
+  headers:
+    Accept: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "newEmail": null,
+        "newPassword": null,
+        "oldPassword": null
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/problem+json
+  body:
+    type: json
+    content: |-
+      {
+        "type": null,
+        "title": null,
+        "status": "0",
+        "detail": null,
+        "instance": null,
+        "errors": {
+          "key_0": [
+            "string",
+            "string"
+          ]
+        }
+      }
+order: 2000

@@ -1,0 +1,10 @@
+$kind: http-request
+name: /api/me/hideout
+description: ""
+url: "{{baseUrl}}/api/me/hideout"
+method: GET
+headers:
+  Accept: text/plain
+settings: {}
+examples: ./.resources/-api-me-hideout.resources/examples
+order: 1000

@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/me/hideout"
+  method: GET
+  headers:
+    Accept: text/plain
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "stationId": -43238,
+          "stationName": "string",
+          "currentLevel": 0,
+          "maxLevel": 41336765,
+          "updatedAt": "2006-03-04T07:43:07.312Z"
+        },
+        {
+          "stationId": -113,
+          "stationName": "string",
+          "currentLevel": 7694964424,
+          "maxLevel": 0,
+          "updatedAt": "1977-02-02T11:43:47.780Z"
+        }
+      ]
+order: 1000
