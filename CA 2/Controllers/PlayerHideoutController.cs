@@ -26,7 +26,7 @@ public class PlayerHideoutController (IHideoutService hideoutService) : Controll
     }
     // GET api/me/hideout/1
     [HttpGet("{stationId:int}")]
-    public async Task<ActionResult<List<HideoutProgressDto>>> GetById(int stationId)
+    public async Task<ActionResult<HideoutProgressDto>> GetById(int stationId)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (userId is null)

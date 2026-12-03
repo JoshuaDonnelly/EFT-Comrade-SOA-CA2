@@ -55,7 +55,7 @@ public class HideoutRepository(EftContext context) : IHideoutRepository
             .Include(p => p.Station)
             .ThenInclude(s => s.Upgrades)
             // Filter on player and station
-            .FirstOrDefaultAsync(p => p.Id == stationId && p.UserId == userId);
+            .FirstOrDefaultAsync(p => p.UserId == userId && p.StationId == stationId);
     }
     
     // Insert player progress
