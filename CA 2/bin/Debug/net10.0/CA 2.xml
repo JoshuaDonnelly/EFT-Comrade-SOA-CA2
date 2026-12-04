@@ -4,6 +4,40 @@
         <name>CA 2</name>
     </assembly>
     <members>
+        <member name="M:CA_2.Controllers.HideoutController.GetStations">
+            <summary>
+            Gets all available hideout stations 
+            </summary>
+            <remarks>
+            The player does not need to be authenticated to access
+            this generic endpoint for hideout stations. Returns a list
+            of hideout DTOs.
+            </remarks>
+            <response code="200">
+            Return a List of all hideout station DTOs
+            </response>
+            <response code="404">
+            The stations were not found.
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.HideoutController.GetStation(System.Int32)">
+            <summary>
+            Get a particular hideout station using the stations ID
+            </summary>
+            <remarks>
+            The player does not need to be authenticated. The endpoint
+            returns one station, of type HideoutStationDto, respective to the given station ID
+            </remarks>
+            <param name="stationId">
+            The unique ID of the hideout station.
+            </param>
+            <response code="200">
+            Return the respective hideout station
+            </response>
+            <response code="404">
+            The station is not found.
+            </response>
+        </member>
         <member name="M:CA_2.Controllers.PlayerHideoutController.GetAll">
             <summary>
             Retrieves the all player's progress for all hideout stations.
@@ -17,9 +51,6 @@
             </response>
             <response code="401">
             The player is not authenticated.
-            </response>
-            <response code="404">
-            Stations are not being tracked.
             </response>
         </member>
         <member name="M:CA_2.Controllers.PlayerHideoutController.GetById(System.Int32)">
@@ -41,6 +72,232 @@
             </response>
             <response code="404">
             The station is not being tracked.
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.PlayerHideoutController.StartTracking(System.Int32)">
+            <summary>
+            Starts a User's tracking of a Hideout Station
+            </summary>
+            <remarks>
+            The player must be authenticated and must already
+            not be tracking the selected station. A successful request
+            will return the tracked station DTO
+            </remarks>
+            <param name="stationId">
+            The unique ID of the hideout station.
+            </param>
+            <response code="200">
+            Successfully started the player's progress on the station.
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The station is not found.
+            </response>
+            <response code="409">
+            The station is disabled and/or already being tracked by this player
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.PlayerHideoutController.UpdateProgress(System.Int32,CA_2.DTOs.UpdateHideoutProgressDto)">
+            <summary>
+            Updates a tracked station's status or progress
+            </summary>
+            <remarks>
+            The player must be authenticated and must already
+            be tracking the selected station. Contains a UpdateHideoutProgress dto
+            inside the request body. A successful request
+            will return the updated progress
+            </remarks>
+            <param name="stationId">
+            The unique ID of the hideout station.
+            </param>
+            <param name="dto">
+            The update progress DTO, that holds the current level of the station
+            </param>
+            <response code="200">
+            Successfully updated the player's progress on the station.
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The station is not found.
+            </response>
+            <response code="409">
+            The status is not valid, or an update is already in progress
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.PlayerHideoutController.DeleteProgress(System.Int32)">
+            <summary>
+            Deletes a tracked station from player's progress
+            </summary>
+            <remarks>
+            The player must be authenticated and must already
+            be tracking the selected station. A successful request
+            will return No Content
+            </remarks>
+            <param name="stationId">
+            The unique ID of the hideout station.
+            </param>
+            <response code="204">
+            Successfully deleted the player's progress on the station.
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The station is not found.
+            </response>
+            <response code="409">
+            A Modification is currently in progress
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.ProgressController.GetProgress(System.Int32)">
+            <summary>
+            Get one quest progress for a given player
+            </summary>
+            <remarks>
+            The player must be authenticated and must already
+            be tracking the selected quest. A successful request
+            will return 200
+            </remarks>
+            <param name="questId">
+            The unique ID of the Quest.
+            </param>
+            <response code="200">
+            Successfully return the tracked quest
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The quest is not found.
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.ProgressController.GetAllProgress">
+            <summary>
+            Get all quests that are tracked by a player.
+            </summary>
+            <remarks>
+            The player must be authenticated and must already
+            be tracking Quests. A successful request
+            will return a list of QuestProgressDtos
+            </remarks>
+            <response code="200">
+            Returns a List of all QuestProgressDTOs tracked by the player
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The Quest progresses are not found.
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.ProgressController.StartQuest(System.Int32)">
+            <summary>
+            Start tracking a given Quest for a given Player
+            </summary>
+            <remarks>
+            The player must be authenticated and must not already
+            be tracking the selected Quest. A successful request
+            will track the given Quest, and return the tracked Quest
+            </remarks>
+            <param name="questId">
+            The unique ID of the Quest.
+            </param>
+            <response code="200">
+            The quest is successfully tracked and returned
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The quest is not found.
+            </response>
+            <response code="409">
+            The Quest is already being tracked
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.ProgressController.UpdateProgress(System.Int32,CA_2.DTOs.UpdateQuestProgressDto)">
+            <summary>
+            Update a tracked quest with a new status
+            </summary>
+            <remarks>
+            The player must be authenticated and must already
+            be tracking the selected Quest. The user can update
+            the Quest status to "NotStarted", "In Progress" and "Completed"
+            </remarks>
+            <param name="questId">
+            The unique ID of the Quest.
+            </param>
+            <param name="dto">
+            The dto of the Quest, taken from the requests body
+            </param>
+            <response code="200">
+            The quest is successfully updated with a new status and returned
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The quest is not found.
+            </response>
+            <response code="400">
+            The requested update involved an invalid status (Accepted statuses found in HideoutOperationResult's enum)
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.ProgressController.DeleteProgress(System.Int32)">
+            <summary>
+            Delete a tracked Quest from the player's progress
+            </summary>
+            <remarks>
+            The player must be authenticated and must already
+            be tracking the selected Quest. A successful request
+            will delete the Quest progress for this player
+            and return an empty 204
+            </remarks>
+            <param name="questId">
+            The unique ID of the Quest.
+            </param>
+            <response code="204">
+            The quest progress is successfully and NoContent is returned
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The quest is not found.
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.QuestsController.GetQuests">
+            <summary>
+            Get all Quests
+            </summary>
+            <remarks>
+            The player does not have to be authenticated. A list
+            of Quest DTO objects will be returned
+            </remarks>
+            <response code="200">
+            All Quests are returned
+            </response>
+            <response code="404">
+            The quests are not found.
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.QuestsController.GetQuest(System.Int32)">
+            <summary>
+            Get an individual Quest using a Quest ID
+            </summary>
+            <remarks>
+            The player does not have to be authenticated. A
+            Quest DTO will be returned
+            </remarks>
+            <response code="200">
+            The Quest is returned
+            </response>
+            <response code="404">
+            The quest is not found
             </response>
         </member>
         <member name="T:CA_2.Migrations.InitialCreate">

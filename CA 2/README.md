@@ -15,5 +15,5 @@
 | Interface and implementation testing helper                                                                                                                                                                 | https://learn.microsoft.com/en-us/ef/core/testing/testing-without-the-database                                                             |
 | CI with .NET, mostly helped with the yml file                                                                                                                                                               | https://docs.github.com/en/actions/tutorials/build-and-test-code/net                                                                       |
 ---
-# Evidence of Postman working on my Quests Endpoint
-![img.png](img.png)
+# ERD Diagram 
+![eft-comrade-erd.png](eft-comrade-erd.png)
