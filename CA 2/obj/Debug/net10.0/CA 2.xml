@@ -160,13 +160,13 @@
             <remarks>
             The player must be authenticated and must already
             be tracking the selected quest. A successful request
-            will return 200 with a QuestProgressDTO for that Quest.
+            will return 200
             </remarks>
             <param name="questId">
             The unique ID of the Quest.
             </param>
             <response code="200">
-            Successfully track the quest for the player.
+            Successfully return the tracked quest
             </response>
             <response code="401">
             The player is not authenticated.
@@ -268,6 +268,36 @@
             </response>
             <response code="404">
             The quest is not found.
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.QuestsController.GetQuests">
+            <summary>
+            Get all Quests
+            </summary>
+            <remarks>
+            The player does not have to be authenticated. A list
+            of Quest DTO objects will be returned
+            </remarks>
+            <response code="200">
+            All Quests are returned
+            </response>
+            <response code="404">
+            The quests are not found.
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.QuestsController.GetQuest(System.Int32)">
+            <summary>
+            Get an individual Quest using a Quest ID
+            </summary>
+            <remarks>
+            The player does not have to be authenticated. A
+            Quest DTO will be returned
+            </remarks>
+            <response code="200">
+            The Quest is returned
+            </response>
+            <response code="404">
+            The quest is not found
             </response>
         </member>
         <member name="T:CA_2.Migrations.InitialCreate">

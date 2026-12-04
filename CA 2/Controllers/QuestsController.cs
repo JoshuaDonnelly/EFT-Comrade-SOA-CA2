@@ -76,7 +76,19 @@ namespace CA_2.Controllers
             );
         }
 
-        // GET: api/Quests
+        /// <summary>
+        /// Get all Quests
+        /// </summary>
+        /// <remarks>
+        /// The player does not have to be authenticated. A list
+        /// of Quest DTO objects will be returned
+        /// </remarks>
+        /// <response code="200">
+        /// All Quests are returned
+        /// </response>
+        /// <response code="404">
+        /// The quests are not found.
+        /// </response>
         [HttpGet]
         public async Task<ActionResult<List<QuestDto>>> GetQuests()
         {
@@ -100,7 +112,19 @@ namespace CA_2.Controllers
             return Ok(questDtos);
         }
 
-        // GET: api/Quests/5
+        /// <summary>
+        /// Get an individual Quest using a Quest ID
+        /// </summary>
+        /// <remarks>
+        /// The player does not have to be authenticated. A
+        /// Quest DTO will be returned
+        /// </remarks>
+        /// <response code="200">
+        /// The Quest is returned
+        /// </response>
+        /// <response code="404">
+        /// The quest is not found
+        /// </response>
         [HttpGet("{id:int}")]
         public async Task<ActionResult<QuestDto>> GetQuest(int id)
         {
