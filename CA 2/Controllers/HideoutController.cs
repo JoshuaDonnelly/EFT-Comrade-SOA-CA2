@@ -49,6 +49,8 @@ public class HideoutController(IHideoutService hideoutService) : ControllerBase
     /// The station is not found.
     /// </response>
     [HttpGet("{stationId:int}")]
+    [ProducesResponseType( typeof(HideoutStationDto), 200)]
+    [ProducesResponseType( 404)]
     public async Task<ActionResult<HideoutStationDto>> GetStation(int stationId)
     {
         var station = await hideoutService.GetStationAsync(stationId);

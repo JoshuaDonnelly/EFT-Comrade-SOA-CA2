@@ -153,6 +153,123 @@
             A Modification is currently in progress
             </response>
         </member>
+        <member name="M:CA_2.Controllers.ProgressController.GetProgress(System.Int32)">
+            <summary>
+            Get one quest progress for a given player
+            </summary>
+            <remarks>
+            The player must be authenticated and must already
+            be tracking the selected quest. A successful request
+            will return 200 with a QuestProgressDTO for that Quest.
+            </remarks>
+            <param name="questId">
+            The unique ID of the Quest.
+            </param>
+            <response code="200">
+            Successfully track the quest for the player.
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The quest is not found.
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.ProgressController.GetAllProgress">
+            <summary>
+            Get all quests that are tracked by a player.
+            </summary>
+            <remarks>
+            The player must be authenticated and must already
+            be tracking Quests. A successful request
+            will return a list of QuestProgressDtos
+            </remarks>
+            <response code="200">
+            Returns a List of all QuestProgressDTOs tracked by the player
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The Quest progresses are not found.
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.ProgressController.StartQuest(System.Int32)">
+            <summary>
+            Start tracking a given Quest for a given Player
+            </summary>
+            <remarks>
+            The player must be authenticated and must not already
+            be tracking the selected Quest. A successful request
+            will track the given Quest, and return the tracked Quest
+            </remarks>
+            <param name="questId">
+            The unique ID of the Quest.
+            </param>
+            <response code="200">
+            The quest is successfully tracked and returned
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The quest is not found.
+            </response>
+            <response code="409">
+            The Quest is already being tracked
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.ProgressController.UpdateProgress(System.Int32,CA_2.DTOs.UpdateQuestProgressDto)">
+            <summary>
+            Update a tracked quest with a new status
+            </summary>
+            <remarks>
+            The player must be authenticated and must already
+            be tracking the selected Quest. The user can update
+            the Quest status to "NotStarted", "In Progress" and "Completed"
+            </remarks>
+            <param name="questId">
+            The unique ID of the Quest.
+            </param>
+            <param name="dto">
+            The dto of the Quest, taken from the requests body
+            </param>
+            <response code="200">
+            The quest is successfully updated with a new status and returned
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The quest is not found.
+            </response>
+            <response code="400">
+            The requested update involved an invalid status (Accepted statuses found in HideoutOperationResult's enum)
+            </response>
+        </member>
+        <member name="M:CA_2.Controllers.ProgressController.DeleteProgress(System.Int32)">
+            <summary>
+            Delete a tracked Quest from the player's progress
+            </summary>
+            <remarks>
+            The player must be authenticated and must already
+            be tracking the selected Quest. A successful request
+            will delete the Quest progress for this player
+            and return an empty 204
+            </remarks>
+            <param name="questId">
+            The unique ID of the Quest.
+            </param>
+            <response code="204">
+            The quest progress is successfully and NoContent is returned
+            </response>
+            <response code="401">
+            The player is not authenticated.
+            </response>
+            <response code="404">
+            The quest is not found.
+            </response>
+        </member>
         <member name="T:CA_2.Migrations.InitialCreate">
             <inheritdoc />
         </member>
