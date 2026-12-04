@@ -1,0 +1,1115 @@
+openapi: 3.0.0
+info:
+  title: eft-comrade-ca2-spec
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'http://localhost:5264/'
+paths:
+  /health:
+    get:
+      summary: /health
+      responses:
+        '200':
+          description: OK
+  /api/auth/register:
+    post:
+      summary: /api/auth/register
+      responses:
+        '200':
+          description: OK
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    nullable: true
+                  title:
+                    nullable: true
+                  status:
+                    type: string
+                    format: utc-millisec
+                  detail:
+                    nullable: true
+                  instance:
+                    nullable: true
+                  errors:
+                    type: object
+                    properties:
+                      key_0:
+                        type: array
+                        items:
+                          type: string
+              example:
+                type: null
+                title: null
+                status: '0'
+                detail: null
+                instance: null
+                errors:
+                  key_0:
+                    - string
+                    - string
+      tags:
+        - api
+        - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+            example:
+              email: string
+              password: string
+  /api/auth/login:
+    post:
+      summary: /api/auth/login
+      parameters:
+        - name: useCookies
+          in: query
+          schema:
+            type: boolean
+          example: true
+        - name: useSessionCookies
+          in: query
+          schema:
+            type: boolean
+          example: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken:
+                    type: string
+                  expiresIn:
+                    type: integer
+                  refreshToken:
+                    type: string
+                  tokenType:
+                    nullable: true
+              example:
+                accessToken: string
+                expiresIn: -442795
+                refreshToken: string
+                tokenType: null
+      tags:
+        - api
+        - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+                twoFactorCode:
+                  nullable: true
+                twoFactorRecoveryCode:
+                  nullable: true
+            example:
+              email: string
+              password: string
+              twoFactorCode: null
+              twoFactorRecoveryCode: null
+  /api/auth/refresh:
+    post:
+      summary: /api/auth/refresh
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken:
+                    type: string
+                  expiresIn:
+                    type: integer
+                  refreshToken:
+                    type: string
+                  tokenType:
+                    nullable: true
+              example:
+                accessToken: string
+                expiresIn: -442795
+                refreshToken: string
+                tokenType: null
+      tags:
+        - api
+        - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken:
+                  type: string
+            example:
+              refreshToken: string
+  /api/auth/confirmEmail:
+    get:
+      summary: Map Identity Api-/api/auth/confirm Email
+      parameters:
+        - name: userId
+          in: query
+          description: '(Required) '
+          schema:
+            type: string
+          example: string
+        - name: code
+          in: query
+          description: '(Required) '
+          schema:
+            type: string
+          example: string
+        - name: changedEmail
+          in: query
+          schema:
+            type: string
+          example: string
+      responses:
+        '200':
+          description: OK
+      tags:
+        - api
+        - auth
+  /api/auth/resendConfirmationEmail:
+    post:
+      summary: /api/auth/resendConfirmationEmail
+      responses:
+        '200':
+          description: OK
+      tags:
+        - api
+        - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+            example:
+              email: string
+  /api/auth/forgotPassword:
+    post:
+      summary: /api/auth/forgotPassword
+      responses:
+        '200':
+          description: OK
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    nullable: true
+                  title:
+                    nullable: true
+                  status:
+                    type: string
+                    format: utc-millisec
+                  detail:
+                    nullable: true
+                  instance:
+                    nullable: true
+                  errors:
+                    type: object
+                    properties:
+                      key_0:
+                        type: array
+                        items:
+                          type: string
+              example:
+                type: null
+                title: null
+                status: '0'
+                detail: null
+                instance: null
+                errors:
+                  key_0:
+                    - string
+                    - string
+      tags:
+        - api
+        - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+            example:
+              email: string
+  /api/auth/resetPassword:
+    post:
+      summary: /api/auth/resetPassword
+      responses:
+        '200':
+          description: OK
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    nullable: true
+                  title:
+                    nullable: true
+                  status:
+                    type: string
+                    format: utc-millisec
+                  detail:
+                    nullable: true
+                  instance:
+                    nullable: true
+                  errors:
+                    type: object
+                    properties:
+                      key_0:
+                        type: array
+                        items:
+                          type: string
+              example:
+                type: null
+                title: null
+                status: '0'
+                detail: null
+                instance: null
+                errors:
+                  key_0:
+                    - string
+                    - string
+      tags:
+        - api
+        - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                resetCode:
+                  type: string
+                newPassword:
+                  type: string
+            example:
+              email: string
+              resetCode: string
+              newPassword: string
+  /api/auth/manage/2fa:
+    post:
+      summary: /api/auth/manage/2fa
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sharedKey:
+                    type: string
+                  recoveryCodesLeft:
+                    type: integer
+                  isTwoFactorEnabled:
+                    type: boolean
+                  isMachineRemembered:
+                    type: boolean
+                  recoveryCodes:
+                    nullable: true
+              example:
+                sharedKey: string
+                recoveryCodesLeft: 70
+                isTwoFactorEnabled: false
+                isMachineRemembered: false
+                recoveryCodes: null
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    nullable: true
+                  title:
+                    nullable: true
+                  status:
+                    type: string
+                    format: utc-millisec
+                  detail:
+                    nullable: true
+                  instance:
+                    nullable: true
+                  errors:
+                    type: object
+                    properties:
+                      key_0:
+                        type: array
+                        items:
+                          type: string
+              example:
+                type: null
+                title: null
+                status: '0'
+                detail: null
+                instance: null
+                errors:
+                  key_0:
+                    - string
+                    - string
+        '404':
+          description: Not Found
+      tags:
+        - api
+        - auth
+        - manage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                enable:
+                  nullable: true
+                twoFactorCode:
+                  nullable: true
+                resetSharedKey:
+                  type: boolean
+                resetRecoveryCodes:
+                  type: boolean
+                forgetMachine:
+                  type: boolean
+            example:
+              enable: null
+              twoFactorCode: null
+              resetSharedKey: true
+              resetRecoveryCodes: true
+              forgetMachine: true
+  /api/auth/manage/info:
+    get:
+      summary: /api/auth/manage/info
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  email:
+                    type: string
+                  isEmailConfirmed:
+                    type: boolean
+              example:
+                email: string
+                isEmailConfirmed: false
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    nullable: true
+                  title:
+                    nullable: true
+                  status:
+                    type: string
+                    format: utc-millisec
+                  detail:
+                    nullable: true
+                  instance:
+                    nullable: true
+                  errors:
+                    type: object
+                    properties:
+                      key_0:
+                        type: array
+                        items:
+                          type: string
+              example:
+                type: null
+                title: null
+                status: '0'
+                detail: null
+                instance: null
+                errors:
+                  key_0:
+                    - string
+                    - string
+        '404':
+          description: Not Found
+      tags:
+        - api
+        - auth
+        - manage
+        - info
+    post:
+      summary: /api/auth/manage/info
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  email:
+                    type: string
+                  isEmailConfirmed:
+                    type: boolean
+              example:
+                email: string
+                isEmailConfirmed: false
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    nullable: true
+                  title:
+                    nullable: true
+                  status:
+                    type: string
+                    format: utc-millisec
+                  detail:
+                    nullable: true
+                  instance:
+                    nullable: true
+                  errors:
+                    type: object
+                    properties:
+                      key_0:
+                        type: array
+                        items:
+                          type: string
+              example:
+                type: null
+                title: null
+                status: '0'
+                detail: null
+                instance: null
+                errors:
+                  key_0:
+                    - string
+                    - string
+        '404':
+          description: Not Found
+      tags:
+        - api
+        - auth
+        - manage
+        - info
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                newEmail:
+                  nullable: true
+                newPassword:
+                  nullable: true
+                oldPassword:
+                  nullable: true
+            example:
+              newEmail: null
+              newPassword: null
+              oldPassword: null
+  /api/hideout/stations:
+    get:
+      summary: /api/hideout/stations
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    imagePath:
+                      nullable: true
+                    isDisabled:
+                      type: boolean
+                    maxLevel:
+                      type: integer
+                    upgrades:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          level:
+                            type: integer
+                          requirements:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                type:
+                                  type: string
+                                name:
+                                  type: string
+                                quantity:
+                                  type: integer
+              example:
+                - id: 0
+                  name: string
+                  description: string
+                  imagePath: null
+                  isDisabled: true
+                  maxLevel: 0
+                  upgrades:
+                    - id: 0
+                      level: 0
+                      requirements:
+                        - type: string
+                          name: string
+                          quantity: 0
+                        - type: string
+                          name: string
+                          quantity: -26354741
+                    - id: -409291562
+                      level: 8230449
+                      requirements:
+                        - type: string
+                          name: string
+                          quantity: 0
+                        - type: string
+                          name: string
+                          quantity: 0
+                - id: 617663666
+                  name: string
+                  description: string
+                  imagePath: null
+                  isDisabled: true
+                  maxLevel: 0
+                  upgrades:
+                    - id: 14
+                      level: -4766425
+                      requirements:
+                        - type: string
+                          name: string
+                          quantity: -77384
+                        - type: string
+                          name: string
+                          quantity: 9
+                    - id: -33459475
+                      level: -3399899776
+                      requirements:
+                        - type: string
+                          name: string
+                          quantity: 169366
+                        - type: string
+                          name: string
+                          quantity: 0
+      tags:
+        - api
+        - hideout/stations
+  '/api/hideout/stations/{stationId}':
+    get:
+      summary: '/api/hideout/stations/:stationId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  description:
+                    type: string
+                  imagePath:
+                    nullable: true
+                  isDisabled:
+                    type: boolean
+                  maxLevel:
+                    type: integer
+                  upgrades:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        level:
+                          type: integer
+                        requirements:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              type:
+                                type: string
+                              name:
+                                type: string
+                              quantity:
+                                type: integer
+              example:
+                id: -7691925
+                name: string
+                description: string
+                imagePath: null
+                isDisabled: false
+                maxLevel: 0
+                upgrades:
+                  - id: 455023095
+                    level: 3116029
+                    requirements:
+                      - type: string
+                        name: string
+                        quantity: 0
+                      - type: string
+                        name: string
+                        quantity: 0
+                  - id: 0
+                    level: 0
+                    requirements:
+                      - type: string
+                        name: string
+                        quantity: 96
+                      - type: string
+                        name: string
+                        quantity: 0
+      tags:
+        - api
+        - hideout/stations
+    parameters:
+      - name: stationId
+        in: path
+        required: true
+        description: '(Required) '
+        schema:
+          type: integer
+        example: 22714
+  /api/me/hideout:
+    get:
+      summary: /api/me/hideout
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    stationId:
+                      type: integer
+                    stationName:
+                      type: string
+                    currentLevel:
+                      type: integer
+                    maxLevel:
+                      type: integer
+                    updatedAt:
+                      type: string
+                      format: date-time
+              example:
+                - stationId: -43238
+                  stationName: string
+                  currentLevel: 0
+                  maxLevel: 41336765
+                  updatedAt: '2006-03-04T07:43:07.312Z'
+                - stationId: -113
+                  stationName: string
+                  currentLevel: 7694964424
+                  maxLevel: 0
+                  updatedAt: '1977-02-02T11:43:47.780Z'
+      tags:
+        - api
+        - me
+        - hideout
+  '/api/me/hideout/{stationId}':
+    get:
+      summary: '/api/me/hideout/:stationId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  stationId:
+                    type: integer
+                  stationName:
+                    type: string
+                  currentLevel:
+                    type: integer
+                  maxLevel:
+                    type: integer
+                  updatedAt:
+                    type: string
+                    format: date-time
+              example:
+                stationId: -139693210
+                stationName: string
+                currentLevel: 0
+                maxLevel: 68918540
+                updatedAt: '1948-06-02T01:20:22.734Z'
+      tags:
+        - api
+        - me
+        - hideout
+        - '{stationId}'
+    parameters:
+      - name: stationId
+        in: path
+        required: true
+        description: '(Required) '
+        schema:
+          type: integer
+        example: 22714
+    post:
+      summary: '/api/me/hideout/:stationId'
+      responses:
+        '200':
+          description: OK
+      tags:
+        - api
+        - me
+        - hideout
+        - '{stationId}'
+    put:
+      summary: '/api/me/hideout/:stationId'
+      responses:
+        '200':
+          description: OK
+      tags:
+        - api
+        - me
+        - hideout
+        - '{stationId}'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                currentLevel:
+                  type: string
+                  format: utc-millisec
+            example:
+              currentLevel: '0'
+    delete:
+      summary: '/api/me/hideout/:stationId'
+      responses:
+        '200':
+          description: OK
+      tags:
+        - api
+        - me
+        - hideout
+        - '{stationId}'
+  /api/me/quests:
+    get:
+      summary: /api/me/quests
+      responses:
+        '200':
+          description: OK
+      tags:
+        - api
+        - me
+        - quests
+  '/api/me/quests/{questId}':
+    get:
+      summary: '/api/me/quests/:questId'
+      responses:
+        '200':
+          description: OK
+      tags:
+        - api
+        - me
+        - quests
+        - '{questId}'
+    parameters:
+      - name: questId
+        in: path
+        required: true
+        description: '(Required) '
+        schema:
+          type: integer
+        example: 22714
+    post:
+      summary: '/api/me/quests/:questId'
+      responses:
+        '200':
+          description: OK
+      tags:
+        - api
+        - me
+        - quests
+        - '{questId}'
+    put:
+      summary: '/api/me/quests/:questId'
+      responses:
+        '200':
+          description: OK
+      tags:
+        - api
+        - me
+        - quests
+        - '{questId}'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+            example:
+              status: string
+    delete:
+      summary: '/api/me/quests/:questId'
+      responses:
+        '200':
+          description: OK
+      tags:
+        - api
+        - me
+        - quests
+        - '{questId}'
+  /api/Quests:
+    get:
+      summary: /api/Quests
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    title:
+                      type: string
+                    requiredLevel:
+                      type: integer
+                    experience:
+                      type: integer
+                    wikiUrl:
+                      nullable: true
+                    unlocks:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                          name:
+                            type: string
+                          shortName:
+                            type: string
+                    reputation:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          traderId:
+                            type: integer
+                          reputationChange:
+                            type: number
+                    objectives:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          type:
+                            type: string
+                          target:
+                            type: string
+                          requiredAmount:
+                            type: string
+                            format: utc-millisec
+              example:
+                - id: 8384674233
+                  title: string
+                  requiredLevel: 0
+                  experience: 91
+                  wikiUrl: null
+                  unlocks:
+                    - id: string
+                      name: string
+                      shortName: string
+                    - id: string
+                      name: string
+                      shortName: string
+                  reputation:
+                    - traderId: -15073711175
+                      reputationChange: 17673008652.71269
+                    - traderId: 0
+                      reputationChange: 13
+                  objectives:
+                    - type: string
+                      target: string
+                      requiredAmount: '-3'
+                    - type: string
+                      target: string
+                      requiredAmount: '-0'
+                - id: -8388417498
+                  title: string
+                  requiredLevel: 0
+                  experience: 0
+                  wikiUrl: null
+                  unlocks:
+                    - id: string
+                      name: string
+                      shortName: string
+                    - id: string
+                      name: string
+                      shortName: string
+                  reputation:
+                    - traderId: 0
+                      reputationChange: 0.43352
+                    - traderId: 816368455
+                      reputationChange: 0
+                  objectives:
+                    - type: string
+                      target: string
+                      requiredAmount: '2522'
+                    - type: string
+                      target: string
+                      requiredAmount: '0'
+      tags:
+        - api
+        - Quests
+  '/api/Quests/{id}':
+    get:
+      summary: '/api/Quests/:id'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  title:
+                    type: string
+                  requiredLevel:
+                    type: integer
+                  experience:
+                    type: integer
+                  wikiUrl:
+                    nullable: true
+                  unlocks:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        shortName:
+                          type: string
+                  reputation:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        traderId:
+                          type: integer
+                        reputationChange:
+                          type: integer
+                  objectives:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                        target:
+                          type: string
+                        requiredAmount:
+                          type: string
+                          format: utc-millisec
+              example:
+                id: 3561
+                title: string
+                requiredLevel: -6197
+                experience: 3756390
+                wikiUrl: null
+                unlocks:
+                  - id: string
+                    name: string
+                    shortName: string
+                  - id: string
+                    name: string
+                    shortName: string
+                reputation:
+                  - traderId: 99095983
+                    reputationChange: 8818213
+                  - traderId: 0
+                    reputationChange: 3818819.45065
+                objectives:
+                  - type: string
+                    target: string
+                    requiredAmount: '0'
+                  - type: string
+                    target: string
+                    requiredAmount: '-230242'
+      tags:
+        - api
+        - Quests
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: '(Required) '
+        schema:
+          type: integer
+        example: 22714

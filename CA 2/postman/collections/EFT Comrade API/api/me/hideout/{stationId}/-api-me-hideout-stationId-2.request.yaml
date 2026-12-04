@@ -7,15 +7,37 @@ headers:
   Content-Type: application/json
 pathVariables:
   - key: stationId
-    value: "22714"
+    value: "5"
     disabled: false
     description: "(Required) "
 body:
   type: json
   content: |-
     {
-      "currentLevel": "0"
+      "currentLevel": "1"
     }
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Returns 200 Created\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Station starts at level 0-1\", function () {\r
+
+      \    const data = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(data.stationId).to.eql(5);\r
+
+      \    pm.expect(data.currentLevel).to.eql(1);\r
+
+      });"
+    language: text/javascript
 settings: {}
 examples: ./.resources/-api-me-hideout-stationId-2.resources/examples
 order: 3000

@@ -7,9 +7,31 @@ headers:
   Accept: text/plain
 pathVariables:
   - key: stationId
-    value: "22714"
+    value: "0"
     disabled: false
     description: "(Required) "
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Returns 200 OK\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Returns the requested hideout station\", function () {\r
+
+      \    const data = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(data).to.be.an(\"object\");\r
+
+      \    pm.expect(data.id).to.eql(0);\r
+
+      });"
+    language: text/javascript
 settings: {}
 examples: ./.resources/-api-hideout-stations-stationId.resources/examples
 order: 2000

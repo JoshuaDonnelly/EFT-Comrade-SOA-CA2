@@ -5,10 +5,15 @@ workspace:
 # Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
 
 cloudResources:
-  collections: {}
+  collections: { ../postman/collections/EFT Comrade API: 60427833-cc00ea7a-1971-4c41-8f47-026753a0904e }
+  specs:
+    ../postman/specs/eft-comrade-ca2-spec/eft-comrade-ca2-spec.yaml: b85dab48-e0c5-4906-a9b4-56b876ba877e
+  globals:
+    ../postman/globals/workspace.globals.yaml: 09dd541b-9825-4f8c-86b0-a049eed83377
 
-# All resources in the `postman/` folder are automatically registered in Local View.
-# Point to additional files outside the `postman/` folder to register them individually. Example:
-#localResources:
-#  collections:
-#    - ../tests/E2E Test Collection/
+localResources:
+  specs:
+    - ../postman/specs/eft-comrade-ca2-spec/eft-comrade-ca2-spec.yaml
+resourceNameMappings:
+  specs:
+    - ../postman/specs/eft-comrade-ca2-spec/eft-comrade-ca2-spec.yaml: eft-comrade-ca2-spec

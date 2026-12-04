@@ -5,9 +5,31 @@ url: "{{baseUrl}}/api/me/hideout/:stationId"
 method: POST
 pathVariables:
   - key: stationId
-    value: "22714"
+    value: "5"
     disabled: false
     description: "(Required) "
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Returns 201 Created\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Station starts at level 0\", function () {\r
+
+      \    const data = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(data.stationId).to.eql(5);\r
+
+      \    pm.expect(data.currentLevel).to.eql(0);\r
+
+      });"
+    language: text/javascript
 settings: {}
 examples: ./.resources/-api-me-hideout-stationId-1.resources/examples
 order: 2000

@@ -7,15 +7,37 @@ headers:
   Content-Type: application/json
 pathVariables:
   - key: questId
-    value: "22714"
+    value: "5"
     disabled: false
     description: "(Required) "
 body:
   type: json
   content: |-
     {
-      "status": "string"
+      "status": "Completed"
     }
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Returns 200 Created\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Update status to complete\", function () {\r
+
+      \    const data = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(data.questId).to.eql(5);\r
+
+      \    pm.expect(data.status).to.eql(\"Completed\");\r
+
+      });"
+    language: text/javascript
 settings: {}
 examples: ./.resources/-api-me-quests-questId-2.resources/examples
 order: 3000

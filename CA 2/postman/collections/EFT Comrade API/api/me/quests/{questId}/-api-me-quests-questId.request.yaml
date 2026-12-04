@@ -5,9 +5,29 @@ url: "{{baseUrl}}/api/me/quests/:questId"
 method: GET
 pathVariables:
   - key: questId
-    value: "22714"
+    value: "5"
     disabled: false
     description: "(Required) "
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Returns 200 Created\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Station Id is 5\", function () {\r
+
+      \    const data = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(data.stationId).to.eql(5);\r
+
+      });"
+    language: text/javascript
 settings: {}
 examples: ./.resources/-api-me-quests-questId.resources/examples
 order: 1000

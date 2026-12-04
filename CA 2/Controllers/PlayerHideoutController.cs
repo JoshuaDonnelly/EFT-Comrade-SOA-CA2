@@ -136,7 +136,7 @@ public class PlayerHideoutController (IHideoutService hideoutService) : Controll
     /// <param name="dto">
     /// The update progress DTO, that holds the current level of the station
     /// </param>
-    /// <response code="200">
+    /// <response code="204">
     /// Successfully updated the player's progress on the station.
     /// </response>
     /// <response code="401">
@@ -149,7 +149,7 @@ public class PlayerHideoutController (IHideoutService hideoutService) : Controll
     /// The status is not valid, or an update is already in progress
     /// </response>
     [HttpPut("{stationId:int}")]
-    [ProducesResponseType( typeof(HideoutProgressDto), 200)]
+    [ProducesResponseType( typeof(HideoutProgressDto), 204)]
     [ProducesResponseType(401)]
     [ProducesResponseType(404)]
     [ProducesResponseType(409)]

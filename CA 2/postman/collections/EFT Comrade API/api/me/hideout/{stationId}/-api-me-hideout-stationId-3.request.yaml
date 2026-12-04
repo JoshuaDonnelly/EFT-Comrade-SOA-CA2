@@ -5,9 +5,25 @@ url: "{{baseUrl}}/api/me/hideout/:stationId"
 method: DELETE
 pathVariables:
   - key: stationId
-    value: "22714"
+    value: "5"
     disabled: false
     description: "(Required) "
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Returns 204\", function () {\r
+
+      \    pm.response.to.have.status(204);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body is empty\", function () {\r
+
+      \    pm.expect(pm.response.text()).to.be.empty;\r
+
+      });\r\n"
+    language: text/javascript
 settings: {}
 examples: ./.resources/-api-me-hideout-stationId-3.resources/examples
 order: 4000
