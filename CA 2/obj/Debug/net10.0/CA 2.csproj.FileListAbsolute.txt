@@ -631,3 +631,12 @@ C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.gen
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\ref\CA 2.dll
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\bin\Debug\net10.0\CA 2.xml
 C:\Users\joshu\RiderProjects\EFT-Comrade-SOA-CA2\CA 2\obj\Debug\net10.0\CA 2.xml
+C:\Users\joshu\RiderProjects\CA 2\CA 2\bin\Debug\net10.0\Data\SeedData\hideout.json
+C:\Users\joshu\RiderProjects\CA 2\CA 2\bin\Debug\net10.0\Data\SeedData\items.en.json
+C:\Users\joshu\RiderProjects\CA 2\CA 2\bin\Debug\net10.0\Data\SeedData\quests.json
+C:\Users\joshu\RiderProjects\CA 2\CA 2\bin\Debug\net10.0\eft-comrade-openapi.json
+C:\Users\joshu\RiderProjects\CA 2\CA 2\bin\Debug\net10.0\CA 2.xml
+C:\Users\joshu\RiderProjects\CA 2\CA 2\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\joshu\RiderProjects\CA 2\CA 2\obj\Debug\net10.0\CA 2.RazorAssemblyInfo.cache
+C:\Users\joshu\RiderProjects\CA 2\CA 2\obj\Debug\net10.0\CA 2.RazorAssemblyInfo.cs
+C:\Users\joshu\RiderProjects\CA 2\CA 2\obj\Debug\net10.0\CA 2.xml

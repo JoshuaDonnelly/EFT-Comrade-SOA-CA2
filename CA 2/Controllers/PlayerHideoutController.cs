@@ -74,8 +74,35 @@ public class PlayerHideoutController (IHideoutService hideoutService) : Controll
         
         return Ok(result);
     }
-    // POST /api/me/hideout/1
+    /// <summary>
+    /// Starts a User's tracking of a Hideout Station
+    /// </summary>
+    /// <remarks>
+    /// The player must be authenticated and must already
+    /// not be tracking the selected station. A successful request
+    /// will return the tracked station DTO
+    /// </remarks>
+    /// <param name="stationId">
+    /// The unique ID of the hideout station.
+    /// </param>
+    /// <response code="200">
+    /// Successfully started the player's progress on the station.
+    /// </response>
+    /// <response code="401">
+    /// The player is not authenticated.
+    /// </response>
+    /// <response code="404">
+    /// The station is not found.
+    /// </response>
+    /// <response code="409">
+    /// The station is disabled and/or already being tracked by this player
+    /// </response>
     [HttpPost("{stationId:int}")]
+    [ProducesResponseType( typeof(HideoutProgressDto), 200)]
+    [ProducesResponseType(401)]
+    [ProducesResponseType(404)]
+    [ProducesResponseType(409)]
+    
     public async Task<IActionResult> StartTracking(int stationId)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -94,8 +121,38 @@ public class PlayerHideoutController (IHideoutService hideoutService) : Controll
             _ => StatusCode(500, "Unexpected error within Hideout")
         };
     }
-    // PUT /api/me/hideout/1
+    /// <summary>
+    /// Updates a tracked station's status or progress
+    /// </summary>
+    /// <remarks>
+    /// The player must be authenticated and must already
+    /// be tracking the selected station. Contains a UpdateHideoutProgress dto
+    /// inside the request body. A successful request
+    /// will return the updated progress
+    /// </remarks>
+    /// <param name="stationId">
+    /// The unique ID of the hideout station.
+    /// </param>
+    /// <param name="dto">
+    /// The update progress DTO, that holds the current level of the station
+    /// </param>
+    /// <response code="200">
+    /// Successfully updated the player's progress on the station.
+    /// </response>
+    /// <response code="401">
+    /// The player is not authenticated.
+    /// </response>
+    /// <response code="404">
+    /// The station is not found.
+    /// </response>
+    /// <response code="409">
+    /// The status is not valid, or an update is already in progress
+    /// </response>
     [HttpPut("{stationId:int}")]
+    [ProducesResponseType( typeof(HideoutProgressDto), 200)]
+    [ProducesResponseType(401)]
+    [ProducesResponseType(404)]
+    [ProducesResponseType(409)]
     public async Task<IActionResult> UpdateProgress(int stationId, [FromBody] UpdateHideoutProgressDto dto)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -114,8 +171,34 @@ public class PlayerHideoutController (IHideoutService hideoutService) : Controll
             _ => StatusCode(500, "Unexpected hideout operation")
         };
     }
-    // DELETE /api/me/hideout/1
+    /// <summary>
+    /// Deletes a tracked station from player's progress
+    /// </summary>
+    /// <remarks>
+    /// The player must be authenticated and must already
+    /// be tracking the selected station. A successful request
+    /// will return No Content
+    /// </remarks>
+    /// <param name="stationId">
+    /// The unique ID of the hideout station.
+    /// </param>
+    /// <response code="204">
+    /// Successfully deleted the player's progress on the station.
+    /// </response>
+    /// <response code="401">
+    /// The player is not authenticated.
+    /// </response>
+    /// <response code="404">
+    /// The station is not found.
+    /// </response>
+    /// <response code="409">
+    /// A Modification is currently in progress
+    /// </response>
     [HttpDelete("{stationId:int}")]
+    [ProducesResponseType( 204)]
+    [ProducesResponseType(401)]
+    [ProducesResponseType(404)]
+    [ProducesResponseType(409)]
     public async Task<IActionResult> DeleteProgress(int stationId)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
